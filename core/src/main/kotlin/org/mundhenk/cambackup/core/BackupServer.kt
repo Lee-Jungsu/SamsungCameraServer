@@ -370,9 +370,11 @@ class BackupServer(
     }
 
     private fun parseXml(text: String): Document {
+        val cleaned = text.trimStart('\uFEFF', ' ', '\t', '\r', '\n')
+            .replace(Regex("^<\\?xml[^>]*\\?>\\s*"), "")
         val f = DocumentBuilderFactory.newInstance()
         f.isNamespaceAware = true
-        return f.newDocumentBuilder().parse(ByteArrayInputStream(text.toByteArray(Charsets.UTF_8)))
+        return f.newDocumentBuilder().parse(ByteArrayInputStream(cleaned.toByteArray(Charsets.UTF_8)))
     }
 
     companion object {
